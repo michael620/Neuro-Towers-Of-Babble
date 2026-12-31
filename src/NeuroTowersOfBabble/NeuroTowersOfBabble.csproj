@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>NeuroTowersOfBabble</AssemblyName>
+    <RootNamespace>NeuroTowersOfBabble</RootNamespace>
+    <Product>Neuro Towers of Babble</Product>
+    <Version>0.1.0</Version>
+    <DebugType>portable</DebugType>
+    <!-- The SDK ships as source, which can clash with same-named types in referenced assemblies. -->
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+    <RestoreAdditionalProjectSources>https://nuget.bepinex.dev/v3/index.json</RestoreAdditionalProjectSources>
+    <!-- Newtonsoft.Json comes from the game's Managed folder; the SDK's bundled copy is switched off
+         so exactly one Newtonsoft is loaded. -->
+    <NeuroSdk_NoEmbeddedResources>true</NeuroSdk_NoEmbeddedResources>
+    <NeuroSdk_NoDependencies>true</NeuroSdk_NoDependencies>
+    <GameManaged>$([MSBuild]::EnsureTrailingSlash('$(GameManagedDir)'))</GameManaged>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" PrivateAssets="all" />
+    <PackageReference Include="HarmonyX" Version="2.10.2" PrivateAssets="all" />
+    <PackageReference Include="VedalAI.NeuroSdk.Unity" Version="2.0.0" />
+    <!-- Only satisfies the SDK's Unity-reference check (its 'Custom' override is reset by the check itself).
+         No assets are used: Unity is referenced from the game's own Unity 6 DLLs below. -->
+    <PackageReference Include="UnityEngine.Modules" Version="2022.3.62" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(GameManaged)*.dll"
+               Exclude="$(GameManaged)mscorlib.dll;$(GameManaged)netstandard.dll;$(GameManaged)System*.dll;$(GameManaged)Mono.*.dll;$(GameManaged)Microsoft.*.dll;$(GameManaged)0Harmony*.dll;$(GameManaged)BepInEx*.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NeuroTowersOfBabble.Core\NeuroTowersOfBabble.Core.csproj" />
+  </ItemGroup>
+
+  <Target Name="RequireGameAssemblies" BeforeTargets="CoreCompile" Condition="!Exists('$(GameManaged)Assembly-CSharp.dll')">
+    <Error Text="Assembly-CSharp.dll not found in GameManagedDir '$(GameManaged)'. Pass -p:GameManagedDir=&lt;path to TowersOfBabble_Data\Managed\&gt;." />
+  </Target>
+
+</Project>

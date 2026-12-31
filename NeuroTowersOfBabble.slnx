@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NeuroTowersOfBabble.Core/NeuroTowersOfBabble.Core.csproj" />
+    <Project Path="src/NeuroTowersOfBabble/NeuroTowersOfBabble.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NeuroTowersOfBabble.Core.Tests/NeuroTowersOfBabble.Core.Tests.csproj" />
+  </Folder>
+</Solution>

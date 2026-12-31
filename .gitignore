@@ -1,0 +1,6 @@
+decompiled/
+bin/
+obj/
+*.user
+.vs/
+docs/superpowers/
